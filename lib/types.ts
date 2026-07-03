@@ -11,6 +11,28 @@ export interface ReportFiling {
   risk: string
 }
 
+export interface Quote {
+  price: number | null
+  changePct: number | null
+  asOfDate: string | null
+  currency: string
+}
+
+export interface FinancialFact {
+  label: string
+  value: number
+  unit: string
+  fiscalPeriod: string
+  end: string
+}
+
+export interface RecentFiling {
+  form: string
+  filingDate: string
+  primaryDoc: string
+  accessionNoDashes: string
+}
+
 export interface Report {
   ticker: string
   company: string
@@ -26,4 +48,10 @@ export interface Report {
   bullCase: string[]
   bearCase: string[]
   tradeThesis: string
+  // Deterministic real data merged in server-side.
+  quote: Quote | null
+  financials: FinancialFact[]
+  insiderStats: { buys: number; sells: number; windowDays: number }
+  recentFilings: RecentFiling[]
+  dataGaps: string[]
 }
